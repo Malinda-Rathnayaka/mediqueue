@@ -1,0 +1,22 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mediqueue-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: mediqueue_db
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis-cache:
+    image: redis:7.2-alpine
+    container_name: mediqueue-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+volumes:
+  mysql_data:
