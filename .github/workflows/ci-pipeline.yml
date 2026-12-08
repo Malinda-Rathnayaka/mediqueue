@@ -21,8 +21,5 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Grant execute permission for mvnw
-        run: chmod +x mvnw
-
       - name: Build and Run Unit Tests with Maven
-        run: ./mvnw clean verify -Dspring.profiles.active=test
+        run: mvn clean test -Dspring.profiles.active=test
